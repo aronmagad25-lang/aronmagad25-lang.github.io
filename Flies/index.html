@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do you want kiss</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #fff0f5, #ffe6f0);
+      text-align: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      height: 100vh;
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    h1 {
+      color: #d6336c;
+      font-size: 3.5em;
+      margin-top: 30px;
+      text-shadow: 2px 2px #ffb6c1;
+      animation: fadeIn 2s ease-in-out;
+    }
+    img {
+      margin-top: 20px;
+      border: 5px solid #d6336c;
+      border-radius: 15px;
+      width: 250px;
+      box-shadow: 0 0 20px rgba(214, 51, 108, 0.6);
+      transition: transform 0.5s;
+    }
+    img:hover {
+      transform: scale(1.1);
+    }
+    .button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      margin: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    #yesBtn {
+      background-color: #28a745;
+      color: white;
+    }
+    #noBtn {
+      background-color: #dc3545;
+      color: white;
+      position: absolute;
+      left: 50%; /* initial position */
+      top: 70%;  /* initial position */
+      transform: translate(-50%, -50%);
+    }
+    #teasingPic {
+      display: none;
+      margin-top: 20px;
+      width: 200px;
+      animation: bounce 1s infinite;
+    }
+  #kissGif {
+  display: none;
+  margin-top: 20px;
+  width: 350px; /* medium size */
+  animation: fadeInBig 1.5s ease-in-out;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInBig {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1>💋Do You Want Kiss💋</h1>
+  <img id="loveGif" src="WANT KISS.gif" alt="💋Do You Want kiss💋">
+  <br>
+
+  <!-- Teasing image (hidden initially) -->
+  <img id="teasingPic" src="Teasing.gif" alt="Teasing Rose">
+
+  <!-- Kiss GIF (hidden initially) -->
+  <img id="kissGif" src="kiss GIF.gif" alt="Kiss GIF">
+
+  <div>
+    <button id="yesBtn" class="button">Yes</button>
+    <button id="noBtn" class="button">No</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const teasingPic = document.getElementById('teasingPic');
+    const loveGif = document.getElementById('loveGif');
+    const kissGif = document.getElementById('kissGif');
+    let noClicks = 0;
+
+    noBtn.addEventListener('click', () => {
+      noClicks++;
+      // Move the No button to a random position forever
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      // On 3rd click, show teasing picture and remove love.gif
+      if (noClicks === 3) {
+        teasingPic.style.display = 'inline-block';
+        loveGif.remove();
+      }
+    });
+
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      // Remove teasing picture when Yes is clicked
+      teasingPic.remove();
+      kissGif.style.display = 'inline-block';
+      alert('Yay! You finally clicked YES 🌹💖');
+    });
+  </script>
+</body>
+</html>
